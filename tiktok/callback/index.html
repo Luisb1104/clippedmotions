@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'sha256-dJeXbwB1g3DHs73R346Uzg9YF/94b7v286AXU5w7+Qg='">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connected — Clipped Motions Hub</title>
   <link rel="stylesheet" href="../../styles.css">
@@ -20,10 +22,9 @@
     </nav>
   </footer>
   <script>
-    // Forward the full OAuth query string to the local Hub callback.
+    // Forward the full OAuth query string to the local Hub callback (127.0.0.1 literal, Deadbolt C3).
     // Do not display the code (or any other query parameter) on this page.
-    // Change HUB_CALLBACK if the Hub listens on a different host or path.
-    var HUB_CALLBACK = "http://localhost:8505/oauth/tiktok/callback";
+    var HUB_CALLBACK = "http://127.0.0.1:8505/oauth/tiktok/callback";
     if (window.location.search) {
       window.location.replace(HUB_CALLBACK + window.location.search);
     }
